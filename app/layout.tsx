@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     title: "Dipak | Full Stack Developer",
     description: "Explore my projects, skills, and coding journey.",
     images: ["/og-image.png"],
-    creator: "@yourtwitterhandle",
+    creator: "@DipakDhangar09",
   },
   icons: {
     icon: "/favicon.ico",

@@ -1,12 +1,12 @@
 export const personalInfo = {
-    name: "Dipak",
+    name: "Dipak Dhangar",
     headline: "Full Stack Developer | Competitive Programmer | Open Source Enthusiast",
-    bio: "> Full Stack Developer | Competitive Programmer | Open Source Enthusiast",
-    email: "hello@example.com",
+    bio: "Full Stack Developer | Competitive Programmer | Open Source Enthusiast",
+    email: "dhangardip09@gmail.com",
     social: {
-        github: "https://github.com/yourusername",
-        linkedin: "https://linkedin.com/in/yourusername",
-        instagram: "https://instagram.com/yourusername",
-        twitter: "https://twitter.com/yourusername",
+        github: "https://github.com/dipak0000812",
+        linkedin: "https://www.linkedin.com/in/dipak-dhangar/",
+        instagram: "https://www.instagram.com/__dipak__o_9/",
+        twitter: "https://x.com/DipakDhangar09",
     }
 };

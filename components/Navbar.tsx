@@ -41,7 +41,7 @@ const Navbar = () => {
         { name: "Achievements", href: "#achievements" },
         { name: "Qualification", href: "#qualification" },
         { name: "Contact", href: "#contact" },
-        { name: "Resume", href: "https://drive.google.com/file/d/1MZr_jOzomOmw6zHMxryshImA08L1v7P_/view?usp=sharing" },
+        { name: "Resume", href: "/resume.pdf" },
     ];
 
     useEffect(() => {

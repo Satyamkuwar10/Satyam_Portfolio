@@ -5,7 +5,7 @@ export interface SkillCategory {
     icon: any;
     skills: {
         name: string;
-        level: number; // 1-100 (Used for visual bar only)
+        level: number;
         image: string;
     }[];
 }
@@ -52,8 +52,6 @@ export const skillsData: SkillCategory[] = [
             { name: "Scikit-learn", level: 80, image: "https://cdn.simpleicons.org/scikitlearn" },
             { name: "Numpy", level: 85, image: "https://cdn.simpleicons.org/Numpy" },
             { name: "Pandas", level: 90, image: "https://cdn.simpleicons.org/Pandas" },
-            { name: "Hugging Face", level: 50, image: "https://cdn.simpleicons.org/huggingface" },
-            { name: "OpenCV", level: 40, image: "https://cdn.simpleicons.org/opencv" },
             { name: "Google Earth Engine", level: 50, image: "https://cdn.simpleicons.org/googleearth" }
         ]
     },

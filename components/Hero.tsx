@@ -208,30 +208,32 @@ const Hero = () => {
                             className="flex flex-wrap items-center gap-4 pt-2"
                         >
                             <motion.a
-                                href="mailto:dhangardip09@gmail.com"
+                                href="#contact"
                                 whileHover={{ scale: 1.05 }}
                                 whileTap={{ scale: 0.95 }}
-                                className="flex items-center gap-3 px-6 py-3 bg-white/5 border border-white/10 rounded-full hover:bg-white/10 hover:border-accent/50 transition-all text-white font-medium"
+                                className="flex items-center gap-3 px-6 py-3 bg-white/5 border border-white/10 rounded-full hover:bg-white/10 hover:border-accent/50 transition-all text-white font-medium cursor-pointer"
                             >
                                 <Mail size={18} className="text-accent" />
                                 <span>Let's Talk</span>
                             </motion.a>
+
                             <motion.a
-                                href="https://drive.google.com/file/d/1MZr_jOzomOmw6zHMxryshImA08L1v7P_/view?usp=sharing"
+                                href="/resume.pdf"
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 whileHover={{ scale: 1.05 }}
                                 whileTap={{ scale: 0.95 }}
-                                className="flex items-center gap-3 px-6 py-3 bg-white/5 border border-white/10 rounded-full hover:bg-white/10 hover:border-accent/50 transition-all text-white font-medium"
+                                className="flex items-center gap-3 px-6 py-3 bg-white/5 border border-white/10 rounded-full hover:bg-white/10 hover:border-accent/50 transition-all text-white font-medium cursor-pointer"
                             >
                                 <ExternalLink size={18} className="text-accent" />
                                 <span>Resume</span>
                             </motion.a>
+
                             <motion.a
                                 href="#projects"
                                 whileHover={{ scale: 1.05, boxShadow: "0 0 25px rgba(0, 212, 255, 0.5)" }}
                                 whileTap={{ scale: 0.95 }}
-                                className="flex items-center gap-3 px-6 py-3 bg-accent text-background rounded-full font-bold hover:bg-cyan-400 transition-all shadow-[0_0_20px_rgba(0,212,255,0.3)]"
+                                className="flex items-center gap-3 px-6 py-3 bg-accent text-background rounded-full font-bold hover:bg-cyan-400 transition-all shadow-[0_0_20px_rgba(0,212,255,0.3)] cursor-pointer"
                             >
                                 <span>View Work</span>
                                 <ExternalLink size={18} />
