@@ -130,10 +130,10 @@ export const projectsData: Project[] = [
         title: "Portfolio Website",
         description: "Modern, responsive portfolio website featuring advanced animations, themes, and project showcases.",
         category: ["Front End"],
-        image: "/assets/projects/portfolio-screenshot.png",
+        image: "/assets/projects/Frontend.png",
         tags: ["React", "Next.js", "Tailwind CSS", "Framer Motion", "TypeScript"],
         links: [
-            { type: "github", label: "GitHub", url: "https://github.com/dipak0000812/Dipak-Dhangar" },
+            { type: "github", label: "GitHub", url: "https://github.com/Satyamkuwar10/Satyam_Portfolio.git" },
             { type: "live", label: "Live Demo", url: "https://dipak-dhangar.vercel.app/" }
         ]
     },

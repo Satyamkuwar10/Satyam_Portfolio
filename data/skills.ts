@@ -1,3 +1,4 @@
+
 import { Code2, Database, Layout, Server, Settings, Terminal, Cpu, Globe } from "lucide-react";
 
 export interface SkillCategory {
@@ -11,6 +12,16 @@ export interface SkillCategory {
 }
 
 export const skillsData: SkillCategory[] = [
+    {
+        title: "Automation testing tools",
+        icon: Cpu,
+        skills: [
+            { name: "Playwright", level: 80, image: "https://images.openai.com/static-rsc-4/iR4jAvog0KyHIbI4cBXhcmCWAj1yaGGOFWCOvr-sYB7RyxP3RI-FWSLNj_e2eY09tkUEyd-_C0wYW7bvxArQifkdrfOJAKT7yjYPgSSyxR5j-1bxtNRMtmoJX9NXpoDuuArPPUE4vY4k_qyhV3lOiu2e75oRB_IS5XB2g7nRy2Hp3g87XBC_5BTwGSeX083h?purpose=fullsize" },
+            { name: "Selenium", level: 85, image: "https://images.openai.com/static-rsc-4/1IUjWoaxEzbGpYkY7K5mB7LiAv5T5wHfgoS2OKwWxf6BDhdS4ugi6FXSoZ6QVMs1VL_0IAn9BSwH6f1pK7K1eShWmo6TL32coeDcWxT3K7gD5niRCh4bMVJhP0wp8Nri5LluYgHZMzRragw32lCVZf0NUcUnJN50_x6IU70M7Eg6TOKCt_p56rA2UtAB-V1I?purpose=fullsize" },
+            { name: "Pytest", level: 90, image: "https://images.openai.com/static-rsc-4/rN3MsWrPPlESMZZ5J0TcU9STgxr8qdw9LXeAcUUbw88NtssCHwZmvrZvotawvKkx6rKtsngDD6OfwMM5R_PiQAQnPHngP3Kj-NdbHpS72G29wx-1bAYTM3j8TT_jZk3AaoL0bo9v07G7jgq1IbfJI5WkqMSM3V5Uw2VQGoqxlxH_7vWl-LYGuLnwzOelTkJ7?purpose=fullsize" },
+            { name: "JMeter", level: 50, image: "https://jmeter.apache.org/images/jmeter.png" }
+        ]
+    },
     {
         title: "Languages",
         icon: Code2,
@@ -42,16 +53,6 @@ export const skillsData: SkillCategory[] = [
             { name: "Docker", level: 70, image: "https://cdn.simpleicons.org/docker" },
             { name: "MongoDB", level: 80, image: "https://cdn.simpleicons.org/mongodb" },
             { name: "PostgreSQL", level: 85, image: "https://cdn.simpleicons.org/PostgreSQL" }
-        ]
-    },
-    {
-        title: "AI & Machine Learning",
-        icon: Cpu,
-        skills: [
-            { name: "Scikit-learn", level: 80, image: "https://cdn.simpleicons.org/scikitlearn" },
-            { name: "Numpy", level: 85, image: "https://cdn.simpleicons.org/Numpy" },
-            { name: "Pandas", level: 90, image: "https://cdn.simpleicons.org/Pandas" },
-            { name: "Google Earth Engine", level: 50, image: "https://cdn.simpleicons.org/googleearth" }
         ]
     },
     {
