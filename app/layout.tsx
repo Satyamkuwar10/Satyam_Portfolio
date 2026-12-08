@@ -1,47 +1,77 @@
+
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
-const jetbrainsMono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono" });
+import SmoothScrollProvider from "@/components/ui/SmoothScrollProvider";
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-mono",
+});
 
 export const metadata: Metadata = {
   title: {
-    default: "Dipak | Full Stack Developer & Competitive Programmer",
-    template: "%s | Dipak Portfolio",
+    default: "Satyam Kuwar | QA Engineer",
+    template: "%s | Satyam Kuwar",
   },
-  metadataBase: new URL("https://dipak-portfolio.vercel.app"),
-  description: "Portfolio of Dipak, a Full Stack Developer and Competitive Programmer specializing in Next.js, React, Node.js, and AI integrations.",
-  keywords: ["Dipak", "Full Stack Developer", "Competitive Programmer", "Next.js", "React", "Portfolio", "Web Developer", "Software Engineer"],
-  authors: [{ name: "Dipak" }],
-  creator: "Dipak",
+
+  description:
+    "Satyam Kuwar is a QA Engineer specializing in Manual Testing, Automation Testing, API Testing, Playwright, Selenium, and Postman.",
+
+  keywords: [
+    "Satyam Kuwar",
+    "QA Engineer",
+    "Quality Assurance Engineer",
+    "Software Tester",
+    "Manual Testing",
+    "Automation Testing",
+    "API Testing",
+    "Playwright",
+    "Selenium",
+    "Postman",
+    "Software Testing Portfolio",
+  ],
+
+  authors: [{ name: "Satyam Kuwar" }],
+  creator: "Satyam Kuwar",
+  publisher: "Satyam Kuwar",
+
   openGraph: {
     type: "website",
-    locale: "en_US",
-    url: "https://dipak-portfolio.vercel.app",
-    title: "Dipak | Full Stack Developer",
-    description: "Explore my projects, skills, and coding journey.",
-    siteName: "Dipak Portfolio",
+    locale: "en_IN",
+    title: "Satyam Kuwar | QA Engineer",
+    description:
+      "Explore Satyam Kuwar's QA portfolio, including Manual Testing, Automation Testing, API Testing, and software testing projects.",
+    siteName: "Satyam Kuwar Portfolio",
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Dipak Portfolio Open Graph Image",
+        alt: "Satyam Kuwar - QA Engineer Portfolio",
       },
     ],
   },
+
   twitter: {
     card: "summary_large_image",
-    title: "Dipak | Full Stack Developer",
-    description: "Explore my projects, skills, and coding journey.",
+    title: "Satyam Kuwar | QA Engineer",
+    description:
+      "QA Engineer specializing in Manual Testing, Automation Testing, and API Testing.",
     images: ["/og-image.png"],
-    creator: "@DipakDhangar09",
   },
+
   icons: {
     icon: "/favicon.ico",
     apple: "/apple-touch-icon.png",
   },
+
   robots: {
     index: true,
     follow: true,
@@ -61,8 +91,6 @@ export const viewport = {
   initialScale: 1,
 };
 
-import SmoothScrollProvider from "@/components/ui/SmoothScrollProvider";
-
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -70,7 +98,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${inter.variable} ${jetbrainsMono.variable} font-sans bg-background text-foreground antialiased selection:bg-accent/30 selection:text-white`}>
+      <body
+        className={`${inter.variable} ${jetbrainsMono.variable} font-sans bg-background text-foreground antialiased selection:bg-accent/30 selection:text-white`}
+      >
         <SmoothScrollProvider>
           {children}
         </SmoothScrollProvider>

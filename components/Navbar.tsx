@@ -41,7 +41,7 @@ const Navbar = () => {
         { name: "Achievements", href: "#achievements" },
         { name: "Qualification", href: "#qualification" },
         { name: "Contact", href: "#contact" },
-        { name: "Resume", href: "/resume.pdf" },
+        { name: "Resume", href: "/SatyamKuwar_QA.pdf" },
     ];
 
     useEffect(() => {
@@ -82,7 +82,7 @@ const Navbar = () => {
                             href="/"
                             className="text-2xl font-bold bg-gradient-to-r from-white to-secondary bg-clip-text text-transparent tracking-wider hover:opacity-80 transition-opacity"
                         >
-                            Dipak.dev
+                            Satyam.QA
                         </Link>
                     </div>
 
@@ -114,13 +114,7 @@ const Navbar = () => {
                             })}
                         </div>
 
-                        {/* Visitor Counter */}
-                        <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-secondary font-mono">
-                            <Users size={14} className="text-accent" />
-                            <span>
-                                {visitorCount ? `Visitor #${visitorCount.toLocaleString()}` : "Loading..."}
-                            </span>
-                        </div>
+
                     </div>
 
                     {/* Mobile Button */}

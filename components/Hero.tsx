@@ -126,7 +126,7 @@ const Hero = () => {
                             </h1>
 
                             <Link
-                                href="mailto:kuwarsatyam84@gmail.com"
+                                href="https://mail.google.com/mail/?view=cm&to=kuwarsatyam84@gmail.com"
                                 className="text-accent hover:text-cyan-300 underline underline-offset-4 text-lg font-medium inline-flex items-center gap-2 transition-colors"
                             >
                                 kuwarsatyam84@gmail.com
@@ -218,7 +218,7 @@ const Hero = () => {
                             </motion.a>
 
                             <motion.a
-                                href="/resume.pdf"
+                                href="/SatyamKuwar_QA.pdf"
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 whileHover={{ scale: 1.05 }}

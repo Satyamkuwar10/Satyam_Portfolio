@@ -45,10 +45,10 @@ const GitHubStats = () => {
     // Native data for visual consistency (approximate values for non-API fields)
     const topLanguages = [
         { name: "Python", color: "#3572A5", percentage: 90 },
-        { name: "Go", color: "#00ADD8", percentage: 88 },
+        { name: "Java", color: "#00ADD8", percentage: 80 },
         { name: "JavaScript", color: "#f1e05a", percentage: 85 },
         { name: "TypeScript", color: "#2b7489", percentage: 80 },
-        { name: "Rust", color: "#dea584", percentage: 60 },
+        { name: "React", color: "#dea584", percentage: 70 },
     ];
 
     return (
