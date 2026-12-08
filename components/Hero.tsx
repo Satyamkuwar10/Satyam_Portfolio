@@ -102,8 +102,8 @@ const Hero = () => {
                             className="relative w-[280px] sm:w-[320px] lg:w-[380px] h-[350px] sm:h-[400px] lg:h-[480px] z-10"
                         >
                             <Image
-                                src="/assets/profile/hero-professional.png"
-                                alt="Dipak Dhangar"
+                                src="/assets/profile/hero -professional 1.jpg"
+                                alt="Satyam Kuwar"
                                 fill
                                 className="object-cover object-top"
                                 priority
@@ -121,15 +121,15 @@ const Hero = () => {
                             <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold text-white mb-4 leading-tight">
                                 Hi, I am{" "}
                                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-green-400">
-                                    Dipak Dhangar
+                                    Satyam Kuwar
                                 </span>
                             </h1>
 
                             <Link
-                                href="mailto:dhangardip09@gmail.com"
+                                href="mailto:kuwarsatyam84@gmail.com"
                                 className="text-accent hover:text-cyan-300 underline underline-offset-4 text-lg font-medium inline-flex items-center gap-2 transition-colors"
                             >
-                                dhangardip09@gmail.com
+                                kuwarsatyam84@gmail.com
                                 <ExternalLink size={16} />
                             </Link>
                         </motion.div>
@@ -172,20 +172,20 @@ const Hero = () => {
                                     // Final state with all lines visible + typing animation on last line
                                     <div className="space-y-0">
                                         <div className="text-cyan-400">$ npm run intro</div>
-                                        <div className="text-green-400">+ dipak@1.0.0</div>
-                                        <div className="text-gray-300">Open Source Enthusiast, Blockchain and Backend</div>
-                                        <div className="text-gray-300">developer, In love with AI & Machine learning</div>
+                                        <div className="text-green-400">+ satyam@1.0.0</div>
+                                        <div className="text-gray-300">Automation & Manual Test Engineer, API and Database</div>
+                                        <div className="text-gray-300">Testing specialist, In love with quality</div>
                                         <div className="text-cyan-400">$ go get skills</div>
                                         <div className="text-yellow-400">
                                             <TypeAnimation
                                                 sequence={[
-                                                    'Backend Developer',
+                                                    'Automation Test Engineer',
                                                     2000,
-                                                    'Full Stack Engineer',
+                                                    'Manual Test Engineer',
                                                     2000,
-                                                    'Open Source Contributor',
+                                                    'Quality Assurance Specialist',
                                                     2000,
-                                                    'AI & Blockchain Explorer',
+                                                    'AI Test Engineer',
                                                     2000,
                                                     'Competitive Programmer',
                                                     2000,

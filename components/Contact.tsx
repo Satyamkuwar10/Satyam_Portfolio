@@ -9,18 +9,29 @@ import emailjs from "@emailjs/browser";
 const Contact = () => {
     const formRef = useRef<HTMLFormElement>(null);
     const [loading, setLoading] = useState(false);
-    const [status, setStatus] = useState<'idle' | 'success' | 'error'>('idle');
+    const [status, setStatus] = useState<'idle' | 'success' | 'draft' | 'error'>('idle');
     const [errorMessage, setErrorMessage] = useState("");
 
-    // EmailJS Configuration
-    // EmailJS Configuration
-    const SERVICE_ID = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID || "service_j0wmq1";
-    const TEMPLATE_ID = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID || "dservice_j0wmq1d";
-    const PUBLIC_KEY = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY || "o_aqzYdrydc7ULYCh";
+    const SERVICE_ID = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID;
+    const TEMPLATE_ID = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID;
+    const PUBLIC_KEY = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY;
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
         if (!formRef.current) return;
+
+        if (!SERVICE_ID || !TEMPLATE_ID || !PUBLIC_KEY) {
+            const formData = new FormData(formRef.current);
+            const name = String(formData.get("user_name") || "");
+            const email = String(formData.get("user_email") || "");
+            const message = String(formData.get("message") || "");
+            const subject = `Portfolio contact from ${name}`;
+            const body = `Name: ${name}\nEmail: ${email}\n\n${message}`;
+
+            window.location.href = `mailto:kuwarsatyam84@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+            setStatus('draft');
+            return;
+        }
 
         setLoading(true);
         setStatus('idle');
@@ -35,10 +46,20 @@ const Contact = () => {
             );
             setStatus('success');
             formRef.current.reset();
-        } catch (error: any) {
-            console.error("EmailJS Error:", error);
+        } catch (error: unknown) {
+            const statusCode =
+                typeof error === "object" && error !== null && "status" in error && typeof error.status === "number"
+                    ? error.status
+                    : undefined;
+            const responseText =
+                typeof error === "object" && error !== null && "text" in error && typeof error.text === "string"
+                    ? error.text
+                    : undefined;
+            const message = error instanceof Error ? error.message : responseText || String(error);
+
+            console.error("EmailJS request failed:", { status: statusCode, message });
             setStatus('error');
-            setErrorMessage("Failed to send message. Please check the Template ID or try again later.");
+            setErrorMessage(responseText || "Failed to send message. Please try again later.");
         } finally {
             setLoading(false);
         }
@@ -77,7 +98,7 @@ const Contact = () => {
                             </div>
                             <div>
                                 <h3 className="text-lg font-bold mb-1">Email</h3>
-                                <a href="mailto:dhangardip09@gmail.com" className="text-secondary hover:text-white transition-colors">dhangardip09@gmail.com</a>
+                                <a href="mailto:kuwarsatyam84@gmail.com" className="text-secondary hover:text-white transition-colors">kuwarsatyam84@gmail.com</a>
                             </div>
                         </motion.div>
 
@@ -87,7 +108,7 @@ const Contact = () => {
                             </div>
                             <div>
                                 <h3 className="text-lg font-bold mb-1">Phone</h3>
-                                <p className="text-secondary">+91 9689517791</p>
+                                <p className="text-secondary">+91 9511284775</p>
                             </div>
                         </motion.div>
 
@@ -149,7 +170,7 @@ const Contact = () => {
                                 whileTap={{ scale: 0.98 }}
                                 type="submit"
                                 disabled={loading}
-                                className={`w-full py-4 font-bold rounded-lg transition-all flex items-center justify-center gap-2 shadow-lg ${status === 'success' ? 'bg-green-500 text-white hover:bg-green-600' :
+                                className={`w-full py-4 font-bold rounded-lg transition-all flex items-center justify-center gap-2 shadow-lg ${status === 'success' || status === 'draft' ? 'bg-green-500 text-white hover:bg-green-600' :
                                     status === 'error' ? 'bg-red-500 text-white hover:bg-red-600' :
                                         'bg-accent text-background hover:bg-cyan-400 shadow-accent/20 cursor-pointer'
                                     } disabled:opacity-70 disabled:cursor-not-allowed`}
@@ -163,6 +184,11 @@ const Contact = () => {
                                     <>
                                         <CheckCircle2 size={20} />
                                         Message Sent!
+                                    </>
+                                ) : status === 'draft' ? (
+                                    <>
+                                        <Mail size={20} />
+                                        Email Draft Opened
                                     </>
                                 ) : status === 'error' ? (
                                     <>
@@ -179,6 +205,11 @@ const Contact = () => {
 
                             {status === 'error' && (
                                 <p className="text-red-400 text-sm text-center mt-2">{errorMessage}</p>
+                            )}
+                            {status === 'draft' && (
+                                <p className="text-green-400 text-sm text-center mt-2">
+                                    Review the message in your email app and press Send to complete delivery.
+                                </p>
                             )}
                         </form>
                     </motion.div>

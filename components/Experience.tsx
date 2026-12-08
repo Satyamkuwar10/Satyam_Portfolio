@@ -1,10 +1,9 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Briefcase, Calendar } from "lucide-react";
+import { Calendar } from "lucide-react";
 
 import { experiences } from "../data/experience";
-import { fadeInUp, staggerContainer } from "../utils/animations";
 
 const Experience = () => {
     return (
@@ -21,15 +20,16 @@ const Experience = () => {
                         {/* Center Line for Desktop, Left Line for Mobile */}
                         <div className="absolute left-4 md:left-1/2 transform md:-translate-x-1/2 top-0 h-full w-1 bg-gradient-to-b from-accent to-purple-600 opacity-30 rounded-full"></div>
 
-                        <motion.div
-                            variants={staggerContainer}
-                            initial="hidden"
-                            whileInView="visible"
-                            viewport={{ once: true }}
-                            className="space-y-12"
-                        >
+                        <div className="space-y-12">
                             {experiences.map((exp, index) => (
-                                <div key={index} className={`relative flex flex-col md:flex-row items-center ${index % 2 === 0 ? 'md:flex-row-reverse' : ''}`}>
+                                <motion.div
+                                    key={index}
+                                    initial={{ opacity: 0, y: 30 }}
+                                    whileInView={{ opacity: 1, y: 0 }}
+                                    viewport={{ once: true }}
+                                    transition={{ duration: 0.6, ease: "easeOut", delay: index * 0.1 }}
+                                    className={`relative flex flex-col md:flex-row items-center ${index % 2 === 0 ? 'md:flex-row-reverse' : ''}`}
+                                >
 
                                     {/* Mobile: Dot on left line. Desktop: Dot on center line */}
                                     <div className="absolute left-4 md:left-1/2 transform -translate-x-1/2 w-4 h-4 bg-background border-4 border-accent rounded-full z-10 mt-6 md:mt-0"></div>
@@ -38,8 +38,7 @@ const Experience = () => {
                                     <div className="hidden md:block w-1/2" />
 
                                     {/* Card Content */}
-                                    <motion.div
-                                        variants={fadeInUp}
+                                    <div
                                         className={`w-full md:w-1/2 pl-12 md:pl-0 ${index % 2 === 0 ? 'md:pr-12' : 'md:pl-12'}`}
                                     >
                                         <div className="glass-card p-5 md:p-6 rounded-2xl relative hover:-translate-y-2 transition-transform duration-300 group hover:shadow-lg hover:shadow-accent/10 border border-white/5">
@@ -62,10 +61,10 @@ const Experience = () => {
                                                 ))}
                                             </ul>
                                         </div>
-                                    </motion.div>
-                                </div>
+                                    </div>
+                                </motion.div>
                             ))}
-                        </motion.div>
+                        </div>
                     </div>
                 </motion.div>
             </div>

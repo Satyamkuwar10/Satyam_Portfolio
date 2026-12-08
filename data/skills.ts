@@ -16,10 +16,10 @@ export const skillsData: SkillCategory[] = [
         icon: Code2,
         skills: [
             { name: "Python", level: 90, image: "https://cdn.simpleicons.org/python" },
-            { name: "Go", level: 88, image: "https://cdn.simpleicons.org/go" },
+            { name: "Java", level: 70, image: "https://cdn.simpleicons.org/go" },
             { name: "JavaScript", level: 90, image: "https://cdn.simpleicons.org/javascript" },
-            { name: "TypeScript", level: 85, image: "https://cdn.simpleicons.org/typescript" },
-            { name: "Rust", level: 60, image: "https://cdn.simpleicons.org/rust" },
+            { name: "TypeScript", level: 80, image: "https://cdn.simpleicons.org/typescript" },
+            { name: "SQL", level: 60, image: "https://ineasysteps.com/wp-content/uploads/2023/06/008-1sql-logo-scaled.jpg" },
         ]
     },
     {
