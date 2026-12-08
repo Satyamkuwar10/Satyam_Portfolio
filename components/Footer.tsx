@@ -22,19 +22,19 @@ const Footer = () => {
                     {/* Left Side: Copyright */}
                     <div className="text-center md:text-left">
                         <h3 className="text-2xl font-bold mb-2 text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-500">
-                            Dipak
+                            Satyam
                         </h3>
                         <p className="text-secondary text-sm">
-                            © {currentYear} Dipak. All rights reserved.
+                            © {currentYear} Satyam Kuwar. All rights reserved.
                         </p>
                     </div>
 
                     {/* Center: Social Links */}
                     <div className="flex gap-6">
-                        <a href="https://github.com/dipak0000812" target="_blank" className="text-secondary hover:text-white transition-colors"><Github size={20} /></a>
-                        <a href="https://www.linkedin.com/in/dipak-dhangar/" target="_blank" className="text-secondary hover:text-white transition-colors"><Linkedin size={20} /></a>
-                        <a href="https://x.com/DipakDhangar09" target="_blank" className="text-secondary hover:text-white transition-colors"><Twitter size={20} /></a>
-                        <a href="mailto:dhangardip09@gmail.com" className="text-secondary hover:text-white transition-colors"><Mail size={20} /></a>
+                        <a href="https://github.com/Satyamkuwar10" target="_blank" className="text-secondary hover:text-white transition-colors"><Github size={20} /></a>
+                        <a href="https://www.linkedin.com/in/satyamkuwar/" target="_blank" className="text-secondary hover:text-white transition-colors"><Linkedin size={20} /></a>
+                        <a href="https://x.com/SATYAMKUWAR10" target="_blank" className="text-secondary hover:text-white transition-colors"><Twitter size={20} /></a>
+                        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=kuwarsatyam84@gmail.com" className="text-secondary hover:text-white transition-colors"><Mail size={20} /></a>
                     </div>
 
                     {/* Right Side: Scroll to Top */}

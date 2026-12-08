@@ -6,85 +6,80 @@ import { ExternalLink } from "lucide-react";
 interface Profile {
     name: string;
     url: string;
-    icon: string; // URL to simple-icons or similar
-    color: string; // Hover border color
+    icon: string;
+    color: string;
 }
 
-// Using simple-icons via CDN for brand logos
 const profiles: Profile[] = [
     {
         name: "LeetCode",
-        url: "https://leetcode.com/u/Dipak1106/",
+        url: "https://leetcode.com/u/Satyamkuwar10/",
         icon: "https://cdn.simpleicons.org/leetcode/white",
-        color: "group-hover:border-yellow-500"
-    },
-    {
-        name: "CodeChef",
-        url: "https://www.codechef.com/users/dipak_09",
-        icon: "https://cdn.simpleicons.org/codechef/white",
-        color: "group-hover:border-amber-700"
-    },
-    {
-        name: "Codeforces",
-        url: "https://codeforces.com/profile/Dipak_45",
-        icon: "https://cdn.simpleicons.org/codeforces/white",
-        color: "group-hover:border-red-500"
+        color: "hover:border-yellow-500 focus-visible:border-yellow-500"
     },
     {
         name: "HackerRank",
-        url: "https://www.hackerrank.com/profile/dhangardip09",
+        url: "https://www.hackerrank.com/profile/kuwarsatyam84",
         icon: "https://cdn.simpleicons.org/hackerrank/white",
-        color: "group-hover:border-green-500"
+        color: "hover:border-green-500 focus-visible:border-green-500"
     },
     {
         name: "GitHub",
-        url: "https://github.com/dipak0000812",
+        url: "https://github.com/Satyamkuwar10",
         icon: "https://cdn.simpleicons.org/github/white",
-        color: "group-hover:border-gray-400"
+        color: "hover:border-gray-400 focus-visible:border-gray-400"
     }
 ];
 
 const Profiles = () => {
     return (
-        <section id="profiles" className="py-20 bg-background text-white">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <section
+            id="profiles"
+            className="py-14 sm:py-20 lg:py-24 bg-background text-white overflow-hidden"
+        >
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
-                    className="mb-12 text-center"
+                    className="mb-10 sm:mb-14 text-center"
                 >
-                    <h2 className="text-3xl md:text-5xl font-bold mb-6">Coding Profiles</h2>
-                    <p className="text-secondary max-w-2xl mx-auto">
+                    <h2 className="text-2xl sm:text-4xl md:text-5xl font-bold mb-4 sm:mb-6 tracking-tight">
+                        Coding Profiles
+                    </h2>
+                    <p className="text-sm sm:text-base md:text-lg text-secondary max-w-2xl mx-auto px-2">
                         Connect with me on various coding platforms where I actively solve problems and participate in contests.
                     </p>
                 </motion.div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
+                <div className="flex flex-wrap items-stretch justify-center gap-4 sm:gap-6 max-w-4xl mx-auto">
                     {profiles.map((profile, index) => (
                         <motion.a
-                            key={index}
+                            key={profile.name}
                             href={profile.url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            initial={{ opacity: 0, scale: 0.9 }}
+                            initial={{ opacity: 0, scale: 0.95 }}
                             whileInView={{ opacity: 1, scale: 1 }}
                             whileHover={{ y: -5 }}
+                            whileTap={{ scale: 0.98 }}
                             transition={{ delay: index * 0.1 }}
                             viewport={{ once: true }}
-                            className={`glass-card p-6 rounded-xl flex items-center gap-4 border border-white/5 transition-all duration-300 group ${profile.color}`}
+                            className={`glass-card w-full sm:w-[calc(50%-0.75rem)] md:w-64 lg:w-72 p-5 sm:p-6 rounded-xl flex items-center gap-4 border border-white/10 transition-all duration-300 group outline-none ${profile.color}`}
                         >
-                            <div className="w-10 h-10 relative flex-shrink-0">
+                            <div className="w-9 h-9 sm:w-10 sm:h-10 relative flex-shrink-0">
                                 <img
                                     src={profile.icon}
                                     alt={profile.name}
-                                    className="w-full h-full object-contain opacity-80 group-hover:opacity-100 transition-opacity"
+                                    className="w-full h-full object-contain opacity-85 group-hover:opacity-100 transition-opacity"
                                 />
                             </div>
-                            <div className="flex-grow">
-                                <h3 className="font-bold text-lg group-hover:text-white transition-colors">{profile.name}</h3>
-                                <span className="text-xs text-secondary flex items-center gap-1 group-hover:text-accent">
-                                    View Profile <ExternalLink size={10} />
+                            <div className="min-w-0 flex-grow">
+                                <h3 className="font-bold text-base sm:text-lg truncate group-hover:text-white transition-colors">
+                                    {profile.name}
+                                </h3>
+                                <span className="text-xs sm:text-sm text-secondary flex items-center gap-1 group-hover:text-accent transition-colors">
+                                    View Profile <ExternalLink size={12} className="flex-shrink-0" />
                                 </span>
                             </div>
                         </motion.a>

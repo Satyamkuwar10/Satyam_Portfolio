@@ -1,10 +1,8 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ExternalLink, Award, Trophy, Code, Medal, Shield, Terminal } from "lucide-react";
-import { useState } from "react";
+import { ExternalLink, Award } from "lucide-react";
 import Image from "next/image";
-
 
 import { achievementsData } from "../data/achievements";
 
@@ -28,77 +26,47 @@ const itemVariants = {
 };
 
 const Achievements = () => {
-    const [activeTab, setActiveTab] = useState<'opensource' | 'certification' | 'hackathon'>('opensource');
-
-    const filteredAchievements = achievementsData.filter(item => item.category === activeTab);
-
-    const getIcon = (category: string) => {
-        switch (category) {
-            case 'opensource': return <Terminal size={64} className="text-white/30 group-hover:text-white/50 transition-colors" />;
-            case 'hackathon': return <Trophy size={64} className="text-white/30 group-hover:text-white/50 transition-colors" />;
-            case 'certification': return <Shield size={64} className="text-white/30 group-hover:text-white/50 transition-colors" />;
-            default: return <Award size={64} className="text-white/30 group-hover:text-white/50 transition-colors" />;
-        }
-    };
+    const certifications = achievementsData.filter(item => item.category === 'certification');
 
     return (
-        <section id="achievements" className="py-20 bg-background text-white">
+        <section id="certifications" className="py-20 bg-background text-white">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                 >
-                    <h2 className="text-3xl md:text-5xl font-bold mb-8 text-center">Achievements & Certifications</h2>
+                    <h2 className="text-3xl md:text-5xl font-bold mb-8 text-center">Certifications</h2>
 
-                    {/* Tabs */}
+                    {/* Category Badge */}
                     <div className="flex justify-center gap-4 mb-12 flex-wrap">
-                        {[
-                            { id: 'opensource', label: 'Open Source', icon: <Code size={18} /> },
-                            { id: 'certification', label: 'Certifications', icon: <Award size={18} /> },
-                            { id: 'hackathon', label: 'Hackathons', icon: <Trophy size={18} /> }
-                        ].map((tab) => (
-                            <button
-                                key={tab.id}
-                                onClick={() => setActiveTab(tab.id as any)}
-                                className={`flex items-center gap-2 px-4 py-2 md:px-6 md:py-3 rounded-full text-xs md:text-sm font-medium transition-all ${activeTab === tab.id
-                                    ? "bg-accent text-background shadow-[0_0_15px_rgba(0,212,255,0.4)]"
-                                    : "bg-white/5 border border-white/10 text-secondary hover:bg-white/10"
-                                    }`}
-                            >
-                                {tab.icon}
-                                {tab.label}
-                            </button>
-                        ))}
+                        <div className="flex items-center gap-2 px-4 py-2 md:px-6 md:py-3 rounded-full text-xs md:text-sm font-medium bg-accent text-background shadow-[0_0_15px_rgba(0,212,255,0.4)]">
+                            <Award size={18} />
+                            Certifications
+                        </div>
                     </div>
 
                     <motion.div
                         variants={containerVariants}
                         initial="hidden"
-                        animate="visible"
-                        key={activeTab} // Re-trigger animation on tab change
+                        whileInView="visible"
+                        viewport={{ once: true }}
                         className="grid md:grid-cols-2 gap-8"
                     >
-                        {filteredAchievements.map((item) => (
+                        {certifications.map((item) => (
                             <motion.div
                                 key={item.id}
                                 variants={itemVariants}
                                 className="glass-card rounded-2xl overflow-hidden group hover:shadow-[0_0_30px_rgba(0,212,255,0.1)] transition-shadow border border-white/5 flex flex-col h-full"
                             >
                                 {/* Image Area */}
-                                <div className={`h-48 relative overflow-hidden bg-gray-900 border-b border-white/5 group-hover:border-accent/20 transition-colors ${item.category === 'opensource' ? 'flex items-center justify-center bg-gradient-to-br from-purple-500/10 to-blue-500/10 group-hover:from-purple-500/20 group-hover:to-blue-500/20' : ''}`}>
-                                    {item.category === 'opensource' ? (
-                                        <div className="bg-white/5 p-4 rounded-full border border-white/10 shadow-xl backdrop-blur-sm group-hover:scale-110 transition-transform duration-500">
-                                            {getIcon(item.category)}
-                                        </div>
-                                    ) : (
-                                        <Image
-                                            src={item.image}
-                                            alt={item.title}
-                                            fill
-                                            className="object-cover transition-transform duration-500 group-hover:scale-105"
-                                        />
-                                    )}
+                                <div className="h-48 relative overflow-hidden bg-gray-900 border-b border-white/5 group-hover:border-accent/20 transition-colors">
+                                    <Image
+                                        src={item.image}
+                                        alt={item.title}
+                                        fill
+                                        className="object-cover transition-transform duration-500 group-hover:scale-105"
+                                    />
                                     <div className="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors z-20" />
                                 </div>
 

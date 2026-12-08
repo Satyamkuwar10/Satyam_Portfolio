@@ -9,11 +9,11 @@ import { TypeAnimation } from 'react-type-animation';
 
 const Hero = () => {
     const socialLinks = [
-        { icon: <Github size={24} />, href: "https://github.com/dipak0000812", label: "Github" },
-        { icon: <Linkedin size={24} />, href: "https://www.linkedin.com/in/dipak-dhangar/", label: "LinkedIn" },
-        { icon: <Instagram size={24} />, href: "https://www.instagram.com/__dipak__o_9/", label: "Instagram" },
-        { icon: <Twitter size={24} />, href: "https://x.com/DipakDhangar09", label: "Twitter" },
-        { icon: <Mail size={24} />, href: "mailto:dhangardip09@gmail.com", label: "Email" },
+        { icon: <Github size={24} />, href: "https://github.com/Satyamkuwar10", label: "Github" },
+        { icon: <Linkedin size={24} />, href: "https://www.linkedin.com/in/satyamkuwar/", label: "LinkedIn" },
+        { icon: <Instagram size={24} />, href: "https://www.instagram.com/kuwarsatyam_15/", label: "Instagram" },
+        { icon: <Twitter size={24} />, href: "https://x.com/SATYAMKUWAR10", label: "Twitter" },
+        { icon: <Mail size={24} />, href: "https://mail.google.com/mail/?view=cm&fs=1&to=kuwarsatyam84@gmail.com", label: "Email" },
     ];
 
     const [bootComplete, setBootComplete] = useState(false);

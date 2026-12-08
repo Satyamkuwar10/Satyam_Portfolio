@@ -9,29 +9,16 @@ import emailjs from "@emailjs/browser";
 const Contact = () => {
     const formRef = useRef<HTMLFormElement>(null);
     const [loading, setLoading] = useState(false);
-    const [status, setStatus] = useState<'idle' | 'success' | 'draft' | 'error'>('idle');
+    const [status, setStatus] = useState<'idle' | 'success' | 'error'>('idle');
     const [errorMessage, setErrorMessage] = useState("");
 
-    const SERVICE_ID = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID;
-    const TEMPLATE_ID = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID;
-    const PUBLIC_KEY = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY;
+    const SERVICE_ID = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID || "service_t43eozs";
+    const TEMPLATE_ID = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID || "template_pj8q3zb";
+    const PUBLIC_KEY = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY || "kGWN2NvTwsDaNeYf6";
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
         if (!formRef.current) return;
-
-        if (!SERVICE_ID || !TEMPLATE_ID || !PUBLIC_KEY) {
-            const formData = new FormData(formRef.current);
-            const name = String(formData.get("user_name") || "");
-            const email = String(formData.get("user_email") || "");
-            const message = String(formData.get("message") || "");
-            const subject = `Portfolio contact from ${name}`;
-            const body = `Name: ${name}\nEmail: ${email}\n\n${message}`;
-
-            window.location.href = `mailto:kuwarsatyam84@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-            setStatus('draft');
-            return;
-        }
 
         setLoading(true);
         setStatus('idle');
@@ -42,22 +29,18 @@ const Contact = () => {
                 SERVICE_ID,
                 TEMPLATE_ID,
                 formRef.current,
-                PUBLIC_KEY
+                { publicKey: PUBLIC_KEY }
             );
             setStatus('success');
             formRef.current.reset();
         } catch (error: unknown) {
-            const statusCode =
-                typeof error === "object" && error !== null && "status" in error && typeof error.status === "number"
-                    ? error.status
-                    : undefined;
             const responseText =
                 typeof error === "object" && error !== null && "text" in error && typeof error.text === "string"
                     ? error.text
                     : undefined;
             const message = error instanceof Error ? error.message : responseText || String(error);
 
-            console.error("EmailJS request failed:", { status: statusCode, message });
+            console.error("EmailJS request failed:", message);
             setStatus('error');
             setErrorMessage(responseText || "Failed to send message. Please try again later.");
         } finally {
@@ -135,7 +118,7 @@ const Contact = () => {
                                 <label htmlFor="name" className="block text-sm font-medium text-secondary mb-2">Name</label>
                                 <input
                                     type="text"
-                                    name="user_name" // EmailJS standard name
+                                    name="user_name"
                                     id="name"
                                     required
                                     className="w-full px-4 py-3 rounded-lg bg-background/50 border border-white/10 text-white focus:border-accent focus:ring-1 focus:ring-accent outline-none transition-all placeholder:text-gray-600"
@@ -146,7 +129,7 @@ const Contact = () => {
                                 <label htmlFor="email" className="block text-sm font-medium text-secondary mb-2">Email</label>
                                 <input
                                     type="email"
-                                    name="user_email" // EmailJS standard name
+                                    name="user_email"
                                     id="email"
                                     required
                                     className="w-full px-4 py-3 rounded-lg bg-background/50 border border-white/10 text-white focus:border-accent focus:ring-1 focus:ring-accent outline-none transition-all placeholder:text-gray-600"
@@ -157,7 +140,7 @@ const Contact = () => {
                                 <label htmlFor="message" className="block text-sm font-medium text-secondary mb-2">Message</label>
                                 <textarea
                                     id="message"
-                                    name="message" // EmailJS standard name
+                                    name="message"
                                     rows={4}
                                     required
                                     className="w-full px-4 py-3 rounded-lg bg-background/50 border border-white/10 text-white focus:border-accent focus:ring-1 focus:ring-accent outline-none transition-all placeholder:text-gray-600 resize-none"
@@ -170,9 +153,11 @@ const Contact = () => {
                                 whileTap={{ scale: 0.98 }}
                                 type="submit"
                                 disabled={loading}
-                                className={`w-full py-4 font-bold rounded-lg transition-all flex items-center justify-center gap-2 shadow-lg ${status === 'success' || status === 'draft' ? 'bg-green-500 text-white hover:bg-green-600' :
-                                    status === 'error' ? 'bg-red-500 text-white hover:bg-red-600' :
-                                        'bg-accent text-background hover:bg-cyan-400 shadow-accent/20 cursor-pointer'
+                                className={`w-full py-4 font-bold rounded-lg transition-all flex items-center justify-center gap-2 shadow-lg ${status === 'success'
+                                    ? 'bg-green-500 text-white hover:bg-green-600'
+                                    : status === 'error'
+                                        ? 'bg-red-500 text-white hover:bg-red-600'
+                                        : 'bg-accent text-background hover:bg-cyan-400 shadow-accent/20 cursor-pointer'
                                     } disabled:opacity-70 disabled:cursor-not-allowed`}
                             >
                                 {loading ? (
@@ -184,11 +169,6 @@ const Contact = () => {
                                     <>
                                         <CheckCircle2 size={20} />
                                         Message Sent!
-                                    </>
-                                ) : status === 'draft' ? (
-                                    <>
-                                        <Mail size={20} />
-                                        Email Draft Opened
                                     </>
                                 ) : status === 'error' ? (
                                     <>
@@ -206,9 +186,9 @@ const Contact = () => {
                             {status === 'error' && (
                                 <p className="text-red-400 text-sm text-center mt-2">{errorMessage}</p>
                             )}
-                            {status === 'draft' && (
+                            {status === 'success' && (
                                 <p className="text-green-400 text-sm text-center mt-2">
-                                    Review the message in your email app and press Send to complete delivery.
+                                    Thank you! Your message has been sent directly to my inbox.
                                 </p>
                             )}
                         </form>

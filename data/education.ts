@@ -10,12 +10,21 @@ export interface Education {
 
 export const educationData: Education[] = [
     {
+        id: "mca",
+        institution: "Godavari Institute of Management & Research, Jalgoan",
+        degree: "Master of Computer Application (BCA)",
+        duration: "2025 - 2027",
+        grade: "CGPA: 8.7",
+        image: "/assets/education/GIMR.webp", // Placeholder
+        description: "Major focus on Computer Applications."
+    },
+    {
         id: "bca",
         institution: "Zulal Bhilajirao Patil College, Dhule",
         degree: "Bachelor of Computer Application (BCA)",
         duration: "2022 - 2025",
         grade: "CGPA: 9.17",
-        image: "/assets/education/college.png", // Placeholder
+        image: "/assets/education/jaiHind.webp", // Placeholder
         description: "Major focus on Computer Applications."
     },
     {
@@ -27,13 +36,4 @@ export const educationData: Education[] = [
         image: "/assets/education/college_12.png", // Placeholder
         description: "Major in Science (Physics, Chemistry, Mathematics)."
     },
-    {
-        id: "10th",
-        institution: "K.V.T.R. Madyamic Vidyalaya, Wadi BK",
-        degree: "Secondary School (10th)",
-        duration: "Completed 2020",
-        grade: "Percentage: 90%",
-        image: "/assets/education/school.png", // Placeholder
-        description: "Foundation in General Sciences and Mathematics."
-    }
 ];

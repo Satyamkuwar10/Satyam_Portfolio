@@ -16,7 +16,7 @@ export const skillsData: SkillCategory[] = [
         icon: Code2,
         skills: [
             { name: "Python", level: 90, image: "https://cdn.simpleicons.org/python" },
-            { name: "Java", level: 70, image: "https://cdn.simpleicons.org/go" },
+            { name: "Java", level: 70, image: "https://dac.digital/wp-content/uploads/2023/04/backend-java-1920x1200.png" },
             { name: "JavaScript", level: 90, image: "https://cdn.simpleicons.org/javascript" },
             { name: "TypeScript", level: 80, image: "https://cdn.simpleicons.org/typescript" },
             { name: "SQL", level: 60, image: "https://ineasysteps.com/wp-content/uploads/2023/06/008-1sql-logo-scaled.jpg" },
@@ -39,7 +39,6 @@ export const skillsData: SkillCategory[] = [
         skills: [
             { name: "Node.js", level: 70, image: "https://cdn.simpleicons.org/nodedotjs" },
             { name: "Express.js", level: 70, image: "https://cdn.simpleicons.org/express/white" },
-            { name: "Go", level: 90, image: "https://cdn.simpleicons.org/go" },
             { name: "Docker", level: 70, image: "https://cdn.simpleicons.org/docker" },
             { name: "MongoDB", level: 80, image: "https://cdn.simpleicons.org/mongodb" },
             { name: "PostgreSQL", level: 85, image: "https://cdn.simpleicons.org/PostgreSQL" }

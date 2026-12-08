@@ -8,7 +8,7 @@ import About from "@/components/About";
 
 // Dynamic imports for below-fold heavy components with loading states
 const Achievements = dynamic(() => import("@/components/Achievements"), {
-  loading: () => <div className="h-96 w-full flex items-center justify-center text-accent/50">Loading Achievements...</div>
+  loading: () => <div id="certifications" className="h-96 w-full flex items-center justify-center text-accent/50">Loading Certifications...</div>
 });
 const Projects = dynamic(() => import("@/components/Projects"), {
   loading: () => <div className="h-96 w-full flex items-center justify-center text-accent/50">Loading Projects...</div>
