@@ -6,7 +6,7 @@ export const personalInfo = {
     social: {
         github: "https://github.com/Satyamkuwar10",
         linkedin: "https://www.linkedin.com/in/satyamkuwar/",
-        instagram: "https://www.instagram.com/kuwarsatyam_15/",
+        instagram: "https://www.instagram.com/satyamkuwar_15?dmpr=ZW52Z2trd2JiNDVq",
         twitter: "https://x.com/SATYAMKUWAR10",
     }
 };
