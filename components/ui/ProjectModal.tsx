@@ -67,7 +67,7 @@ const ProjectModal = ({ isOpen, onClose, project }: ProjectModalProps) => {
                             </button>
 
                             {/* Scrollable Content */}
-                            <div className="overflow-y-auto custom-scrollbar flex-1">
+                            <div data-lenis-prevent className="min-h-0 flex-1 overflow-y-auto overscroll-contain custom-scrollbar">
                                 {/* Banner Image */}
                                 <div className="relative w-full h-64 sm:h-80 md:h-96">
                                     <Image
