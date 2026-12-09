@@ -11,7 +11,7 @@ const Hero = () => {
     const socialLinks = [
         { icon: <Github size={24} />, href: "https://github.com/Satyamkuwar10", label: "Github" },
         { icon: <Linkedin size={24} />, href: "https://www.linkedin.com/in/satyamkuwar/", label: "LinkedIn" },
-        { icon: <Instagram size={24} />, href: "https://www.instagram.com/kuwarsatyam_15/", label: "Instagram" },
+        { icon: <Instagram size={24} />, href: "https://www.instagram.com/satyamkuwar_15?dmpr=ZW52Z2trd2JiNDVq", label: "Instagram" },
         { icon: <Twitter size={24} />, href: "https://x.com/SATYAMKUWAR10", label: "Twitter" },
         { icon: <Mail size={24} />, href: "https://mail.google.com/mail/?view=cm&fs=1&to=kuwarsatyam84@gmail.com", label: "Email" },
     ];
