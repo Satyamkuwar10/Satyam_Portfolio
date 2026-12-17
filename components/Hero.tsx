@@ -43,9 +43,9 @@ const Hero = () => {
 
             // Quick boot animation
             await type("$ npm run intro", 300);
-            await print("+ dipak@1.0.0", 100);
-            await print("Open Source Enthusiast, Blockchain and Backend", 50);
-            await print("developer, In love with AI & Machine learning", 500);
+            await print("+ satyam@1.0.0", 100);
+            await print("Automation & Manual Test Engineer, API and Database", 50);
+            await print("Testing specialist, In love with quality", 500);
             await type("$ go get skills", 300);
 
             if (isMounted) setBootComplete(true);
@@ -214,7 +214,7 @@ const Hero = () => {
                                 className="flex items-center gap-3 px-6 py-3 bg-white/5 border border-white/10 rounded-full hover:bg-white/10 hover:border-accent/50 transition-all text-white font-medium cursor-pointer"
                             >
                                 <Mail size={18} className="text-accent" />
-                                <span>Let's Talk</span>
+                                <span>Let&apos;s Talk</span>
                             </motion.a>
 
                             <motion.a

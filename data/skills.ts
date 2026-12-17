@@ -1,9 +1,10 @@
 
 import { Code2, Database, Layout, Server, Settings, Terminal, Cpu, Globe } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 
 export interface SkillCategory {
     title: string;
-    icon: any;
+    icon: LucideIcon;
     skills: {
         name: string;
         level: number;

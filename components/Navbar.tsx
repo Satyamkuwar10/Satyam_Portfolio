@@ -5,6 +5,18 @@ import Link from "next/link";
 import { Menu, X, Users } from "lucide-react";
 import { useState, useEffect } from "react";
 
+const navLinks = [
+    { name: "Home", href: "#hero" },
+    { name: "About", href: "#about" },
+    { name: "Experience", href: "#experience" },
+    { name: "Projects", href: "#projects" },
+    { name: "Skills", href: "#skills" },
+    { name: "Achievements", href: "#achievements" },
+    { name: "Qualification", href: "#qualification" },
+    { name: "Contact", href: "#contact" },
+    { name: "Resume", href: "/SatyamKuwar_QA.pdf" },
+];
+
 const Navbar = () => {
     const [isOpen, setIsOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
@@ -21,7 +33,7 @@ const Navbar = () => {
                 if (isMounted && data?.count) {
                     setVisitorCount(data.count);
                 }
-            } catch (error) {
+            } catch {
                 if (isMounted) setVisitorCount(100);
             }
         };
@@ -31,24 +43,13 @@ const Navbar = () => {
     }, []);
 
     const { scrollYProgress } = useScroll();
-
-    const navLinks = [
-        { name: "Home", href: "#hero" },
-        { name: "About", href: "#about" },
-        { name: "Experience", href: "#experience" },
-        { name: "Projects", href: "#projects" },
-        { name: "Skills", href: "#skills" },
-        { name: "Achievements", href: "#achievements" },
-        { name: "Qualification", href: "#qualification" },
-        { name: "Contact", href: "#contact" },
-        { name: "Resume", href: "/SatyamKuwar_QA.pdf" },
-    ];
-
     useEffect(() => {
         const handleScroll = () => {
             setScrolled(window.scrollY > 20);
 
-            const sections = navLinks.map(link => link.href.substring(1));
+            const sections = navLinks
+                .map(link => link.href.startsWith("#") ? link.href.substring(1) : "")
+                .filter(Boolean);
             const current = sections.find(section => {
                 const element = document.getElementById(section);
                 if (element) {
@@ -63,6 +64,20 @@ const Navbar = () => {
         window.addEventListener("scroll", handleScroll);
         return () => window.removeEventListener("scroll", handleScroll);
     }, []);
+
+    useEffect(() => {
+        if (!isOpen) return;
+        const previousOverflow = document.body.style.overflow;
+        const handleKeyDown = (event: KeyboardEvent) => {
+            if (event.key === "Escape") setIsOpen(false);
+        };
+        document.body.style.overflow = "hidden";
+        window.addEventListener("keydown", handleKeyDown);
+        return () => {
+            document.body.style.overflow = previousOverflow;
+            window.removeEventListener("keydown", handleKeyDown);
+        };
+    }, [isOpen]);
 
     return (
         <motion.nav
@@ -150,7 +165,7 @@ const Navbar = () => {
                             animate={{ x: 0 }}
                             exit={{ x: "100%" }}
                             transition={{ type: "spring", damping: 25, stiffness: 200 }}
-                            className="fixed right-0 top-0 h-full w-[280px] bg-background/95 backdrop-blur-xl border-l border-white/10 z-50 md:hidden shadow-2xl"
+                            className="fixed right-0 top-0 h-[100dvh] w-[85vw] max-w-[320px] bg-background/95 backdrop-blur-xl border-l border-white/10 z-50 md:hidden shadow-2xl"
                         >
                             <div className="flex flex-col h-full p-6">
                                 <div className="flex justify-between items-center mb-8">
@@ -158,6 +173,7 @@ const Navbar = () => {
                                     <button
                                         onClick={() => setIsOpen(false)}
                                         className="p-2 text-gray-400 hover:text-white transition-colors"
+                                        aria-label="Close menu"
                                     >
                                         <X size={24} />
                                     </button>
