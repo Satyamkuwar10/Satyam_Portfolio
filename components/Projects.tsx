@@ -16,20 +16,26 @@ const Projects = () => {
     const [showMobileFilters, setShowMobileFilters] = useState(false);
 
     // Filter Logic
+    const normalizedSearchQuery = searchQuery.trim().toLowerCase();
+
     const filteredProjects = projectsData.filter(project => {
         const matchesCategory = activeCategory === 'All Projects'
-            ? !project.featured
+            ? normalizedSearchQuery
+                ? true
+                : !project.featured
             : project.category.includes(activeCategory);
 
-        const matchesSearch =
-            project.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-            project.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
-            project.tags.some(tag => tag.toLowerCase().includes(searchQuery.toLowerCase()));
+        const searchableText = [
+            project.title,
+            project.description,
+            ...project.category,
+            ...project.tags,
+        ].join(' ').toLowerCase();
 
-        if (activeCategory === 'All Projects') {
-            return matchesCategory && matchesSearch;
-        }
-        return project.category.includes(activeCategory) && matchesSearch;
+        const matchesSearch = normalizedSearchQuery === '' ||
+            searchableText.includes(normalizedSearchQuery);
+
+        return matchesCategory && matchesSearch;
     });
 
     const flagshipProjects = projectsData.filter(p => p.featured);

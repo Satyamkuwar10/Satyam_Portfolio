@@ -63,7 +63,7 @@ export const skillsData: SkillCategory[] = [
             { name: "Git & GitHub", level: 90, image: "https://cdn.simpleicons.org/git" },
             { name: "Vercel", level: 90, image: "https://cdn.simpleicons.org/vercel/white" },
             { name: "Postman", level: 85, image: "https://cdn.simpleicons.org/postman" },
-            { name: "VS Code", level: 95, image: "https://cdn.simpleicons.org/visualstudiocode" },
+            { name: "VS Code", level: 95, image: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg" },
             { name: "Figma", level: 70, image: "https://cdn.simpleicons.org/figma" }
         ]
     }

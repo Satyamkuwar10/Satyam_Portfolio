@@ -47,7 +47,7 @@ const Skills = () => {
                                                 whileHover={{ scale: 1.05 }}
                                                 className="flex flex-col items-center gap-4 group cursor-pointer p-4 rounded-xl bg-white/5 border border-white/5 hover:border-accent/30 transition-all hover:bg-white/10"
                                             >
-                                                <div className="relative w-10 h-10 grayscale group-hover:grayscale-0 transition-all duration-300">
+                                                <div className="relative w-10 h-10 md:grayscale md:group-hover:grayscale-0 transition-all duration-300">
                                                     {/* Using standard img tag for external SVGs to avoid Next.js optimization issues with simpleicons CDN */}
                                                     <img
                                                         src={skill.image}
